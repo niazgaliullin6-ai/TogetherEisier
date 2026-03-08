@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вместе легче — поддержка анонимно</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(155deg, #f0faff 0%, #d9ecff 70%, #c5e0ff 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #1f3a5f;
+        }
+
+        /* главный контейнер */
+        .container {
+            max-width: 950px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 70px;
+            padding: 50px 40px;
+            box-shadow: 0 25px 50px -12px rgba(42, 100, 150, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* кнопка сверху */
+        .top-btn {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .about-btn {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(5px);
+            border: 1.5px solid rgba(255, 255, 255, 0.8);
+            padding: 12px 38px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #1f4970;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 6px 16px rgba(70, 130, 200, 0.15);
+            letter-spacing: 0.3px;
+        }
+
+        .about-btn:hover {
+            background: white;
+            transform: translateY(-3px);
+            box-shadow: 0 14px 25px rgba(30, 100, 170, 0.25);
+            border-color: white;
+        }
+
+        /* главный заголовок — чёрный */
+        .black-title {
+            text-align: center;
+            font-size: clamp(3.2rem, 15vw, 5.8rem);
+            font-weight: 800;                 /* максимально жирный */
+            color: #111111;                    /* глубокий чёрный */
+            text-shadow: 2px 2px 10px rgba(255, 255, 255, 0.8), 0 4px 15px rgba(0, 0, 0, 0.1);
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+            line-height: 1.2;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* услуги */
+        .services {
+            text-align: center;
+            margin: 50px 0 40px;
+        }
+
+        .services-title {
+            font-size: 1.9rem;
+            font-weight: 450;
+            color: #1a3f60;
+            margin-bottom: 25px;
+            letter-spacing: -0.3px;
+        }
+
+        .services-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .service-item {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            padding: 15px 40px;
+            border-radius: 70px;
+            font-size: 1.3rem;
+            font-weight: 470;
+            color: #1a3f60;
+            box-shadow: 0 5px 15px rgba(60, 120, 180, 0.1);
+            transition: 0.2s;
+        }
+
+        .service-item:hover {
+            background: rgba(255, 255, 255, 0.75);
+            transform: scale(1.02);
+        }
+
+        /* блок анонимности */
+        .anonymous-block {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(5px);
+            border-radius: 60px;
+            padding: 35px 30px;
+            margin: 50px 0;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .anonymous-block p {
+            font-size: 1.5rem;
+            line-height: 1.6;
+            font-weight: 380;
+            color: #1d3d5c;
+        }
+
+        .anonymous-block p:first-child {
+            font-weight: 520;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        /* блок кнопок со ссылками */
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0 10px;
+        }
+
+        .link-btn {
+            background: white;
+            padding: 16px 40px;
+            border-radius: 70px;
+            text-decoration: none;
+            color: #1f5b9e;
+            font-weight: 550;
+            font-size: 1.2rem;
+            box-shadow: 0 10px 20px -5px rgba(25, 90, 150, 0.2);
+            transition: all 0.25s;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .link-btn:hover {
+            background: #f5fcff;
+            transform: translateY(-5px);
+            box-shadow: 0 18px 28px -5px rgba(25, 90, 170, 0.3);
+        }
+
+        /* модальное окно (попап) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(70, 130, 180, 0.2);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.3s, visibility 0.3s;
+            z-index: 1000;
+        }
+
+        .modal-overlay.show {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .modal-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            max-width: 480px;
+            width: 90%;
+            padding: 45px 35px;
+            border-radius: 60px;
+            box-shadow: 0 30px 50px rgba(20, 70, 120, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            transform: scale(0.9);
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .modal-overlay.show .modal-card {
+            transform: scale(1);
+        }
+
+        .modal-card h2 {
+            font-size: 2.3rem;
+            font-weight: 450;
+            color: #154160;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .modal-card p {
+            font-size: 1.4rem;
+            line-height: 1.5;
+            color: #1b4b74;
+            text-align: center;
+            font-weight: 380;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2.6rem;
+            cursor: pointer;
+            color: #1f4970;
+            background: transparent;
+            border: none;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.2s;
+        }
+
+        .close-modal:hover {
+            background: rgba(31, 73, 112, 0.1);
+        }
+
+        /* адаптация */
+        @media (max-width: 600px) {
+            .container { padding: 30px 20px; border-radius: 40px; }
+            .service-item { padding: 12px 25px; font-size: 1.1rem; }
+            .anonymous-block p { font-size: 1.2rem; }
+            .anonymous-block p:first-child { font-size: 1.5rem; }
+            .link-btn { padding: 14px 25px; font-size: 1rem; width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- кнопка о боте сверху -->
+        <div class="top-btn">
+            <button class="about-btn" id="openModalBtn">💬 о боте</button>
+        </div>
+
+        <!-- чёрная надпись -->
+        <h1 class="black-title">Вместе легче</h1>
+
+        <!-- наши услуги -->
+        <div class="services">
+            <h2 class="services-title">Наши услуги</h2>
+            <div class="services-list">
+                <span class="service-item">🫂 поддержим</span>
+                <span class="service-item">👂 выслушаем</span>
+                <span class="service-item">💬 поговорим</span>
+            </div>
+        </div>
+
+        <!-- блок про анонимность -->
+        <div class="anonymous-block">
+            <p>🔒 Всё анонимно</p>
+            <p>Над тобой никто не будет смеяться или осуждать.<br>Здесь можно спокойно поговорить, поделиться переживаниями и получить поддержку.</p>
+        </div>
+
+        <!-- кнопки со ссылками -->
+        <div class="links">
+            <a href="https://t.me/AnketsTogetherEisier_bot" class="link-btn" target="_blank">✨ стать админом</a>
+            <a href="https://t.me/TogetherEisier_bot" class="link-btn" target="_blank">📱 наш бот</a>
+            <a href="https://www.tiktok.com/@together_eisier_bot?_r=1&_t=ZS-92xe7dL0B6u" class="link-btn" target="_blank">🎵 TikTok</a>
+        </div>
+    </div>
+
+    <!-- модальное окно (попап) -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-card">
+            <span class="close-modal" id="closeModalBtn">&times;</span>
+            <h2>О боте</h2>
+            <p>Бот «Вместе легче» создан для поддержки людей. Если тебе грустно или хочешь поговорить — пиши 💬</p>
+        </div>
+    </div>
+
+    <script>
+        const openBtn = document.getElementById('openModalBtn');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const closeBtn = document.getElementById('closeModalBtn');
+
+        // открыть модалку
+        openBtn.addEventListener('click', () => {
+            modalOverlay.classList.add('show');
+        });
+
+        // закрыть по крестику
+        closeBtn.addEventListener('click', () => {
+            modalOverlay.classList.remove('show');
+        });
+
+        // закрыть по клику на фон
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) {
+                modalOverlay.classList.remove('show');
+            }
+        });
+
+        // закрыть по Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modalOverlay.classList.contains('show')) {
+                modalOverlay.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>
